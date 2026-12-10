@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مشاريعي</title>
+<meta name="description" content="كل مشاريعي في مكان واحد: جاهز، شغال، وواقف — من غير نت.">
+<meta name="theme-color" content="#1F3864">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مشاريعي">
+<style>
+@font-face{font-family:"Noto Arabic";src:url("fonts/NotoSansArabic-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Arabic";src:url("fonts/NotoSansArabic-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{
+  --navy:#1F3864; --blue:#2E5496; --lblue:#D9E2F3; --grey:#F2F4F8;
+  --green:#0B6B3A; --greenbg:#D6F0DE; --amber:#8A5A00; --amberbg:#FFF1CC;
+  --ink:#16233D; --muted:#5C6B87; --line:#D8DFEA; --pad:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grey);color:var(--ink);
+  font-family:"Noto Arabic","Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.6;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) var(--pad) 10px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 2px 8px rgba(20,35,70,.18)}
+header h1{font-size:19px;margin:0;font-weight:700;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .back{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:#fff;
+  font:inherit;font-size:15px;font-weight:700;border-radius:10px;padding:6px 12px;cursor:pointer;display:none}
+header .back.on{display:block}
+main{padding:var(--pad);max-width:640px;margin:0 auto}
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 42px 12px 14px;border:1.8px solid var(--line);
+  border-radius:13px;background:#fff;color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,84,150,.14)}
+.search .ic{position:absolute;inset-inline-end:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;
+  display:block;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.sec:active{transform:scale(.995)}
+.sec .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec .ic{width:40px;height:40px;border-radius:12px;background:var(--lblue);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.sec .ic svg{width:23px;height:23px}
+.sec h2{font-size:17px;margin:0;font-weight:700;color:var(--navy);flex:1;min-width:0}
+.sec .go{color:var(--muted);font-size:20px;line-height:1}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.counts .c{background:var(--grey);border-radius:11px;padding:7px 6px;text-align:center}
+.counts .c .lbl{font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
+.counts .c .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.counts .g .lbl{color:var(--green)}
+.counts .o .lbl{color:var(--amber)}
+.counts .x .lbl{color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.g{background:#1E9E5A}.dot.o{background:#E0A106}.dot.x{background:#93A0B7}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:11px}
+.pcard .hd{display:flex;align-items:flex-start;gap:10px}
+.pcard h3{font-size:16px;margin:0;font-weight:700;flex:1;min-width:0;line-height:1.45}
+.chip{font-size:12.5px;font-weight:700;border-radius:9px;padding:3px 9px;white-space:nowrap;flex:0 0 auto}
+.chip.g{background:var(--greenbg);color:var(--green)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.x{background:#EDF0F5;color:#5C6B87}
+.pcard .note{font-size:14.5px;color:var(--muted);margin:8px 0 0;line-height:1.75}
+.pcard .note b{color:var(--ink)}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+.sechead .nm{font-size:16px;font-weight:700;color:var(--navy)}
+.sechead .sm{font-size:13px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:15px}
+.tot{margin:6px 2px 12px;font-size:13px;color:var(--muted)}
+footer.credit{padding:16px 10px 4px;text-align:center;font-size:12.5px;color:#8A97AE}
+</style>
+</head>
+<body>
+<header>
+  <button class="back" id="back" type="button">رجوع</button>
+  <h1 id="ttl">مشاريعي</h1>
+</header>
+
+<main>
+  <!-- الرئيسية -->
+  <section id="v-home">
+    <div class="search">
+      <input id="q" type="search" placeholder="دوّر على مشروع…" autocomplete="off" aria-label="بحث">
+      <span class="ic">🔍</span>
+    </div>
+    <div id="secList"></div>
+    <div id="searchRes" hidden></div>
+    <div class="tot" id="tot"></div>
+  </section>
+
+  <!-- قسم -->
+  <section id="v-sec" hidden>
+    <div class="sechead">
+      <div class="nm" id="secName"></div>
+      <div class="sm" id="secCount"></div>
+    </div>
+    <div id="projList"></div>
+  </section>
+</main>
+
+<footer class="credit" id="credit"></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
